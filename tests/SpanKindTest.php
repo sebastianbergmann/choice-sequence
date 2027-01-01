@@ -9,6 +9,7 @@
  */
 namespace SebastianBergmann\ChoiceSequence;
 
+use function array_map;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Small;
 use PHPUnit\Framework\TestCase;
@@ -19,23 +20,20 @@ final class SpanKindTest extends TestCase
 {
     public function testHasTheNameUnderWhichToolsStoreIt(): void
     {
-        $names = [];
-
-        foreach (SpanKind::cases() as $kind) {
-            $names[] = $kind->value;
-        }
-
         $this->assertSame(
-            [
-                'bytes',
-                'characters',
-                'element',
-                'requiredelement',
-                'referable',
-                'reference',
-                'consumingreference',
-            ],
-            $names,
+            SpanKind::cases(),
+            array_map(
+                SpanKind::from(...),
+                [
+                    'bytes',
+                    'characters',
+                    'element',
+                    'requiredelement',
+                    'referable',
+                    'reference',
+                    'consumingreference',
+                ],
+            ),
         );
     }
 
